@@ -1,0 +1,15 @@
+class Teacher:
+    def teach(self):
+        print("Professor teaches students.")
+class Researcher:
+    def research(self):
+        print("Professor conducts research.")
+class Professor(Teacher, Researcher):
+    def work(self):
+        self.teach()
+        self.research()
+professor = Professor()
+professor.work()
+print("Method Resolution Order:")
+for cls in Professor.mro():
+    print(cls.__name__)
