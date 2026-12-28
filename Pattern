@@ -1,0 +1,11 @@
+import re
+filename = input("Enter file name: ")
+pattern = r"^(.+?)\s+\d{3}-\d{8}$"
+try:
+    with open(filename, "r") as file:
+        for line in file:
+            match = re.match(pattern, line.strip())
+            if match:
+                print(match.group(1))
+except FileNotFoundError:
+    print("File not found.")
